@@ -51,18 +51,18 @@ ROWS = 9  # bitmap height in chars.php
 @dataclass(frozen=True)
 class Metrics:
     upm: int = 1000
-    ascent: int = 900
-    descent: int = -100
+    ascent: int = 800
+    descent: int = -200
 
     # “Pixel” cell size in font units
     cell: int = 85
+    # The bottom edge of row 6 is the baseline; rows 7 and 8 are descenders.
+    baseline_row: int = 6
 
     # Padding in cells
     # NOTE: default inter-letter gap is left_pad + right_pad
     left_pad: int = 1
     right_pad: int = 0  # <- 1-block default letter spacing (with left_pad=1)
-    bottom_pad: int = 1
-    top_pad: int = 1
 
     # Extra spacing (in cells) added after glyph width
     letterspacing: int = 0
@@ -476,7 +476,7 @@ def build_font(
                 col = idx % cols
 
                 x0 = int((metrics.left_pad + col) * cell)
-                y0 = int((metrics.bottom_pad + (ROWS - 1 - row)) * cell)
+                y0 = (metrics.baseline_row - row) * cell
 
                 key = (seed * 131071) + (glyph_hash * 4099) + idx
                 jx, jy = jitter_xy(key)
@@ -502,7 +502,7 @@ def build_font(
             col = idx % cols
 
             x0 = int((metrics.left_pad + col) * cell)
-            y0 = int((metrics.bottom_pad + (ROWS - 1 - row)) * cell)
+            y0 = (metrics.baseline_row - row) * cell
 
             key = (seed * 131071) + (glyph_hash * 4099) + idx
 
@@ -585,12 +585,18 @@ def build_font(
     fb.font["head"].created = now_tt
     fb.font["head"].modified = now_tt
 
+    # Windows clipping bounds must include .notdef and all COLR layers,
+    # including outlines generated with non-default jitter.
+    win_ascent = max(metrics.ascent, *(getattr(g, "yMax", 0) for g in glyphs.values()))
+    win_descent = max(-metrics.descent, *(-getattr(g, "yMin", 0) for g in glyphs.values()))
     fb.setupOS2(
+        version=4,
+        fsSelection=0xC0,  # REGULAR | USE_TYPO_METRICS
         sTypoAscender=metrics.ascent,
         sTypoDescender=metrics.descent,
         sTypoLineGap=0,
-        usWinAscent=metrics.ascent,
-        usWinDescent=abs(metrics.descent),
+        usWinAscent=win_ascent,
+        usWinDescent=win_descent,
     )
     fb.setupNameTable(
         {
