@@ -55,7 +55,7 @@ class Metrics:
     descent: int = -200
 
     # “Pixel” cell size in font units
-    cell: int = 85
+    cell: int = 100
     # The bottom edge of row 6 is the baseline; rows 7 and 8 are descenders.
     baseline_row: int = 6
 
@@ -595,6 +595,10 @@ def build_font(
         sTypoAscender=metrics.ascent,
         sTypoDescender=metrics.descent,
         sTypoLineGap=0,
+        # Nominal grid metrics: H spans seven rows; x spans five.
+        # Jitter extends ink downward but does not change the design heights.
+        sCapHeight=7 * metrics.cell,
+        sxHeight=5 * metrics.cell,
         usWinAscent=win_ascent,
         usWinDescent=win_descent,
     )
