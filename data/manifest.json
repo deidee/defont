@@ -1,6 +1,6 @@
 {
   "manifestVersion": 2,
-  "generatedAt": "2026-03-10T20:25:19.025590+00:00",
+  "generatedAt": "2026-12-10T09:46:48.432198+00:00",
   "name": "defont",
   "metadata": {
     "family": "defont",
@@ -8,29 +8,29 @@
     "fullName": "defont Regular",
     "postScriptName": "defont-Regular",
     "unitsPerEm": 1000,
-    "glyphCount": 3107
+    "glyphCount": 3094
   },
   "files": [
     {
       "ext": "woff2",
       "file": "defont.woff2",
       "recommendedFile": "defont.woff2",
-      "bytes": 30320,
-      "sha256": "6c0fa470b6eefaee1787f8ce572387438a3561a7809709e0f93e2d25818ec0cd"
+      "bytes": 30908,
+      "sha256": "e52bd9b5316af27e446edded51839cbb0453d2eda45dc49568528d3e94582e41"
     },
     {
       "ext": "woff",
       "file": "defont.woff",
       "recommendedFile": "defont.woff",
-      "bytes": 54452,
-      "sha256": "890a7199a1202b1bc96c69f47a76793041fc6d180dad21db6749c6c804d4104a"
+      "bytes": 57068,
+      "sha256": "da044b991d6fff3c238d10537ca78f9434a990068747dddd24e864b660266547"
     },
     {
       "ext": "ttf",
       "file": "defont.ttf",
       "recommendedFile": "defont.ttf",
-      "bytes": 151588,
-      "sha256": "dda534c23fb89a5a52365903e3236fcedece1c779d3306e4e945c0ffcecc64b4"
+      "bytes": 151428,
+      "sha256": "5bcd5e137ccd471fafec8f7aab4da3c12e07c746c011bc93e24a9649a206c5c3"
     }
   ],
   "unicodeRanges": [
@@ -241,9 +241,9 @@
     ],
     "count": 1,
     "sequences": [
-      "Î¤Î¤Î¤"
+      "ΤΤΤ"
     ],
-    "maxSequenceLength": 6,
+    "maxSequenceLength": 3,
     "enumerationComplete": true,
     "source": "data/chars.php"
   },
